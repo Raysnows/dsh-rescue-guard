@@ -1,4 +1,5 @@
 @echo off
+chcp 65001 >nul
 rem dsh-rescue launcher for Windows.
 rem
 rem DSH ships its own Node runtime and this machine has none on PATH, so a rescue tool started
