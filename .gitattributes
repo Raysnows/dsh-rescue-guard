@@ -1,0 +1,4 @@
+# Windows batch files must be CRLF: cmd.exe misparses LF-only files (verified 2026-12-11:
+# a .cmd stored with LF prints "'own' is not recognized" and skips lines).
+*.cmd text eol=crlf
+*.bat text eol=crlf

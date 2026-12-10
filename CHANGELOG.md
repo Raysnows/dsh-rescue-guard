@@ -5,7 +5,20 @@
 格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，
 版本号遵循[语义化版本](https://semver.org/lang/zh-CN/)。
 
-## [0.9.1] - 2026-11-22
+## [0.9.2] - 2026-12-11
+
+### 合并社区 PR
+
+- **#1 Windows 救援入口使用 UTF-8 代码页**（贡献者 @xiaobaifly7）：`bin/dsh-rescue.cmd` 启动时执行
+  `chcp 65001 >nul`，避免中文提示在旧代码页下显示为乱码。
+
+### 修复
+
+- **`.cmd` 必须以 CRLF 检出**：仓库里的批处理文件此前以 LF 存储，真机实测 cmd.exe 会错位解析
+  （出现 `'own' is not recognized`、整行被跳过）。新增 `.gitattributes`（`*.cmd`/`*.bat` → `eol=crlf`）
+  并对现有批处理重新规范化；否则 PR 里的 `chcp` 反而会加剧解析错位。
+
+## [0.9.1]
 
 ### 修复
 
